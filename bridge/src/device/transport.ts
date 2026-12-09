@@ -37,7 +37,7 @@ export class DeviceTransport {
   private readonly slots = new AdmissionSlots();
   private readonly tls = createTlsServer({
     minVersion: "TLSv1.2", maxVersion: "TLSv1.2",
-    ciphers: DEVICE_CIPHER, ecdhCurve: "X25519",
+    ciphers: DEVICE_CIPHER, ecdhCurve: "X25519MLKEM768:X25519",
     handshakeTimeout: ADMISSION_MS,
     secureOptions: constants.SSL_OP_NO_TICKET | constants.SSL_OP_NO_RENEGOTIATION,
     pskCallback: (socket, id) => {
